@@ -1,0 +1,940 @@
+/* ---------- utilities ---------- */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nebula-teal);
+  margin: 0 0 0.75rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin: 0 0 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- starfield ---------- */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #0b0d16 0%,
+    var(--void) 55%,
+    var(--void-deep) 100%
+  );
+}
+
+main,
+.nav,
+.detail-overlay {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- nav ---------- */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem var(--gutter);
+  backdrop-filter: blur(6px);
+}
+
+.nav__mark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  color: var(--star);
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--nebula-pink);
+  box-shadow: 0 0 10px 2px rgba(255, 92, 138, 0.7);
+}
+
+.nav__links {
+  display: flex;
+  gap: 2.25rem;
+}
+
+.nav__link {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+  transition: color 0.25s var(--ease-out);
+}
+
+.nav__link:hover {
+  color: var(--star);
+}
+
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.nav__toggle span {
+  width: 20px;
+  height: 1.5px;
+  background: var(--star);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 var(--gutter);
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero__eyebrow {
+  color: var(--comet);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 1.5rem;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.5rem;
+}
+
+.hero__title--accent {
+  font-size: 60%;
+  background: linear-gradient(100deg, var(--nebula-pink), var(--nebula-teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__sub {
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 0 2.5rem;
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--star);
+  border: 1px solid var(--panel-border);
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  transition:
+    border-color 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.hero__cta:hover {
+  border-color: var(--comet);
+  transform: translateY(-2px);
+}
+
+.hero__cta-arrow {
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* ---------- projects ---------- */
+.projects {
+  position: relative;
+  padding: 8rem var(--gutter) 6rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.projects__intro {
+  margin-bottom: 4rem;
+}
+
+.projects__path {
+  position: absolute;
+  left: 50%;
+  top: 12rem;
+  bottom: 4rem;
+  width: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--panel-border) 0 6px,
+    transparent 6px 14px
+  );
+  transform: translateX(-50%);
+  z-index: -1;
+}
+
+.projects__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 6vh, 5rem);
+}
+
+.project-slot {
+  display: flex;
+  min-height: 34vh;
+  align-items: center;
+  perspective: 1400px;
+}
+
+.project-slot--left {
+  justify-content: flex-start;
+}
+.project-slot--right {
+  justify-content: flex-end;
+}
+
+.project-card {
+  width: min(440px, 88vw);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  will-change: transform, filter, opacity;
+  backface-visibility: hidden;
+}
+
+.project-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  color: var(--muted-dim);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.project-card__index {
+  color: var(--nebula-teal);
+}
+
+.project-card__title {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+}
+
+.project-card__tagline {
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+}
+
+.project-card__stack {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 0 1.75rem;
+}
+
+.project-card__stack li {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--comet);
+  border: 1px solid rgba(125, 216, 255, 0.25);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.project-card__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  color: var(--star);
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    gap 0.25s var(--ease-out),
+    color 0.25s var(--ease-out);
+}
+
+.project-card__open:hover {
+  gap: 0.85rem;
+  color: var(--nebula-pink);
+}
+
+/* ---------- galaxy select ---------- */
+.galaxy-select {
+  padding: 6rem var(--gutter) 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.galaxy-select__sub {
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 auto 3.5rem;
+}
+
+.galaxy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(240px, 1fr));
+  gap: 2rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.galaxy-card {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  padding: 2.5rem 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  color: var(--star);
+  transition:
+    transform 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out);
+}
+
+.galaxy-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--panel-border);
+}
+
+.galaxy-card__disc {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 1.25rem;
+  display: block;
+}
+
+.galaxy-card__swirl {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: galaxy-spin 14s linear infinite;
+  filter: blur(0.3px);
+}
+
+.galaxy-card--comet .galaxy-card__swirl {
+  background: conic-gradient(
+    from 0deg,
+    rgba(125, 216, 255, 0.05),
+    rgba(125, 216, 255, 0.85),
+    rgba(125, 216, 255, 0.05) 40%,
+    rgba(125, 216, 255, 0.4) 70%,
+    rgba(125, 216, 255, 0.05)
+  );
+}
+
+.galaxy-card--pink .galaxy-card__swirl {
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 92, 138, 0.05),
+    rgba(255, 92, 138, 0.85),
+    rgba(255, 92, 138, 0.05) 40%,
+    rgba(255, 92, 138, 0.4) 70%,
+    rgba(255, 92, 138, 0.05)
+  );
+}
+
+.galaxy-card__core {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: var(--star);
+  box-shadow: 0 0 24px 6px rgba(245, 243, 238, 0.6);
+}
+
+@keyframes galaxy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.galaxy-card__label {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.galaxy-card__sub {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+.galaxy-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--comet);
+}
+
+.galaxy-card--pink .galaxy-card__cta {
+  color: var(--nebula-pink);
+}
+
+/* ---------- experience galaxy (orbit system) ---------- */
+/* ---------- experience: flight log timeline ---------- */
+.flight-log {
+  padding: 6rem var(--gutter) 4rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.flight-log__intro { text-align: center; margin-bottom: 3.5rem; }
+
+.flight-log__hint {
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.flight-log__track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 5rem);
+  padding: 1rem 0 2rem;
+}
+
+.flight-log__track::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--panel-border) 0 6px,
+    transparent 6px 14px
+  );
+}
+
+.flight-log__pulse {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--nebula-teal);
+  box-shadow: 0 0 14px 4px rgba(79, 232, 196, 0.7);
+  animation: pulse-travel 7s linear infinite;
+}
+
+@keyframes pulse-travel {
+  0% { top: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.flight-log__entry {
+  position: relative;
+  width: 50%;
+}
+
+.flight-log__entry--left {
+  align-self: flex-start;
+  padding-right: 3rem;
+}
+
+.flight-log__entry--right {
+  align-self: flex-end;
+  padding-left: 3rem;
+}
+
+.flight-log__marker {
+  position: absolute;
+  top: 1.9rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--void);
+  background: var(--planet-color, var(--comet));
+  box-shadow: 0 0 14px 4px color-mix(in srgb, var(--planet-color, var(--comet)) 55%, transparent);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.flight-log__entry--left .flight-log__marker { right: -2.4rem; }
+.flight-log__entry--right .flight-log__marker { left: -2.4rem; }
+
+.flight-log__marker:hover,
+.flight-log__marker:focus-visible {
+  transform: scale(1.35);
+}
+
+.flight-log__card {
+  display: block;
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  backdrop-filter: blur(14px);
+  transition: transform 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+}
+
+.flight-log__card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(125, 216, 255, 0.3);
+}
+
+.flight-log__dates {
+  color: var(--nebula-teal);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.flight-log__company {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0.4rem 0 0.15rem;
+}
+
+.flight-log__role {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+
+.flight-log__summary {
+  color: #d7dae2;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0 0 1rem;
+}
+
+.flight-log__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--comet);
+  font-size: 0.85rem;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-planet-wrap {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translate(-50%, -50%) rotate(var(--start-angle));
+  animation: orbit-counter var(--duration) linear infinite;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem; 
+}
+
+@keyframes orbit-counter {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+.orbit-planet {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--planet-color, var(--comet));
+  box-shadow: 0 0 16px 4px
+    color-mix(in srgb, var(--planet-color, var(--comet)) 60%, transparent);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.orbit-planet-wrap:hover .orbit-planet,
+.orbit-planet-wrap:focus-visible .orbit-planet {
+  transform: scale(1.4);
+}
+
+.orbit-planet__label {
+  display: none;
+  flex-direction: column;
+  font-size: 0.7rem;
+  color: var(--muted);
+  white-space: nowrap;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 0.4rem 0.6rem;
+}
+
+.orbit-planet__label strong {
+  color: var(--star);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+}
+
+.orbit-planet-wrap:hover .orbit-planet__label,
+.orbit-planet-wrap:focus-visible .orbit-planet__label {
+  display: flex;
+}
+
+/* detail overlay highlight list, shared by project + experience pages */
+.detail-page__highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.detail-page__highlights li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: #d7dae2;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.detail-page__highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--nebula-teal);
+}
+.about {
+  padding: 6rem var(--gutter);
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.about__text {
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 1.05rem;
+}
+
+/* ---------- contact ---------- */
+.contact {
+  padding: 6rem var(--gutter) 3rem;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.contact__text {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 480px;
+  margin-bottom: 2rem;
+}
+
+.contact__email {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: var(--star);
+  text-decoration: none;
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 0.25rem;
+}
+
+.contact__email:hover {
+  border-color: var(--nebula-pink);
+}
+
+.contact__links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.contact__links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.contact__links a:hover {
+  color: var(--comet);
+}
+
+.footer {
+  margin-top: 5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--panel-border);
+  color: var(--muted-dim);
+  font-size: 0.75rem;
+}
+
+.flight-log__track::before { left: 1.4rem; }
+.flight-log__pulse { left: 1.4rem; }
+
+.flight-log__entry,
+.flight-log__entry--left,
+.flight-log__entry--right {
+  width: 100%;
+  align-self: stretch;
+  padding-left: 3rem;
+  padding-right: 0;
+}
+
+.flight-log__entry--left .flight-log__marker,
+.flight-log__entry--right .flight-log__marker {
+  left: 0.6rem;
+  right: auto;
+}
+
+/* ---------- project detail overlay ---------- */
+.detail-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter);
+  background: rgba(2, 2, 3, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+.detail-page {
+  position: relative;
+  width: min(600px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: linear-gradient(
+    160deg,
+    rgba(20, 22, 34, 0.9),
+    rgba(10, 11, 18, 0.9)
+  );
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  padding: 3rem;
+  box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.8);
+}
+
+.detail-page__close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.detail-page__close:hover {
+  color: var(--star);
+}
+
+.detail-page__coords {
+  color: var(--nebula-teal);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.detail-page__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0.75rem 0 0.4rem;
+}
+
+.detail-page__tagline {
+  color: var(--muted);
+  margin: 0 0 1.75rem;
+}
+
+.detail-page__desc {
+  line-height: 1.75;
+  color: #d7dae2;
+  margin-bottom: 1.75rem;
+}
+
+.detail-page__stack {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 0 2rem;
+}
+
+.detail-page__stack li {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--comet);
+  border: 1px solid rgba(125, 216, 255, 0.25);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.detail-page__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--nebula-pink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(255, 92, 138, 0.4);
+  padding-bottom: 2px;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 780px) {
+  .nav__links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100svh;
+    width: 70vw;
+    background: rgba(8, 9, 15, 0.97);
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1.75rem;
+    padding: var(--gutter);
+    transform: translateX(100%);
+    transition: transform 0.4s var(--ease-out);
+    border-left: 1px solid var(--panel-border);
+  }
+
+  .nav__links.is-open {
+    transform: translateX(0);
+  }
+
+  .nav__toggle {
+    display: flex;
+  }
+
+  .project-slot--left,
+  .project-slot--right {
+    justify-content: center;
+  }
+
+  .projects__path {
+    display: none;
+  }
+
+  .detail-page {
+    padding: 2rem;
+  }
+
+  .galaxy-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+
+  .orbit-system {
+    aspect-ratio: auto;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 2rem auto;
+  }
+
+  .orbit-sun {
+    position: static;
+    margin: 0 0 0.5rem;
+  }
+
+  .orbit-ring {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: none;
+    animation: none;
+  }
+
+  .orbit-planet-wrap {
+    position: static;
+    transform: none;
+    animation: none;
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
+  .orbit-planet__label {
+    display: flex;
+    text-align: left;
+  }
+}
